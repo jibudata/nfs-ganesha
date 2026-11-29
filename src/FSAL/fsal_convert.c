@@ -80,7 +80,6 @@ fsal_errors_t posix2fsal_error(int posix_errorcode)
 	case ENOCONNECT:
 #elif defined linux
 	case ECONNREFUSED:
-	case ECONNABORTED:
 	case ECONNRESET:
 #endif
 
@@ -202,6 +201,12 @@ fsal_errors_t posix2fsal_error(int posix_errorcode)
 	case ETIMEDOUT:
 #ifdef ETIME
 	case ETIME:
+#endif
+#ifdef ECONNABORTED
+	case ECONNABORTED:
+#endif
+#ifdef ENOTCONN
+	case ENOTCONN:
 #endif
 		LogInfo(COMPONENT_FSAL, "Mapping %d to ERR_FSAL_DELAY",
 			posix_errorcode);
